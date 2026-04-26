@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050810;
+  --surface: #0d1117;
+  --border: #1e2d3d;
+  --accent: #00d4ff;
+  --danger: #ff3366;
+  --warn: #ffaa00;
+  --success: #00ff88;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: #e2e8f0;
+  font-family: 'IBM Plex Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+.scanline {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,212,255,0.01) 2px,
+    rgba(0,212,255,0.01) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.glow-accent { box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+.glow-danger { box-shadow: 0 0 20px rgba(255,51,102,0.4); }
+.glow-success { box-shadow: 0 0 20px rgba(0,255,136,0.3); }
+
+.node-process {
+  fill: rgba(0,212,255,0.15);
+  stroke: #00d4ff;
+  stroke-width: 2;
+}
+.node-resource {
+  fill: rgba(255,170,0,0.15);
+  stroke: #ffaa00;
+  stroke-width: 2;
+}
+.node-deadlock {
+  fill: rgba(255,51,102,0.2);
+  stroke: #ff3366;
+  stroke-width: 3;
+  animation: pulse-danger 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-danger {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+.edge-animated {
+  stroke-dasharray: 8 4;
+  animation: dash-flow 0.6s linear infinite;
+}
+
+.glass {
+  background: rgba(13,17,23,0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.tab-active {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
